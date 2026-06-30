@@ -1,0 +1,54 @@
+“An interface in Go is like a rule.
+It says that any type must have a specific function.
+
+In this example, we have an interface called Animal.
+It requires one function: Speak().
+
+Now we create two types: Dog and Cat.
+Both of them have a Speak() function.
+
+So automatically, Dog and Cat become Animal —
+we don’t need to write anything extra.
+
+In the main function, we create a variable a of type Animal.
+This variable can store any type that follows the Animal rule.
+
+First, we put Dog into it, so it prints ‘Woof’.
+Then we put Cat into it, so it prints ‘Meow’.
+
+So one variable can behave differently depending on what it holds.”
+
+
+package main
+import "fmt"
+
+
+type Animal interface {
+    Speak() string
+}
+
+
+type Dog struct{}
+
+
+func (d Dog) Speak() string {
+    return "Woof"
+}
+
+
+type Cat struct{}
+
+// method for Cat
+func (c Cat) Speak() string {
+    return "Meow"
+}
+
+func main() {
+    var a Animal
+
+    a = Dog{}
+    fmt.Println(a.Speak())
+
+    a = Cat{}
+    fmt.Println(a.Speak())
+}

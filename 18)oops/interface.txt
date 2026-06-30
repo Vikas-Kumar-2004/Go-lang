@@ -1,0 +1,59 @@
+The functions are already written in employee_repo.go:
+ Create(...), GetAll(...),  GetByID(...),  Update(...),  Delete(...)
+
+The interface is not used to write the logic again.
+It is used to define a rule/contract.
+type EmployeeRepository interface {	Create(...)	GetAll(...)	GetByID(...)	Update(...)	Delete(...)}
+This means:
+
+“Anything that has these methods can be used as EmployeeRepository.”
+
+So in service:
+type employeeService struct {	repo repository.EmployeeRepository}
+the service does not care:
+
+
+if data comes from Postgres
+
+
+MySQL
+
+
+memory
+
+
+mock data
+
+
+It only cares that these methods exist:
+
+
+Create
+
+
+GetAll
+
+
+GetByID
+
+
+Update
+
+
+Delete
+
+
+Your Postgres repository satisfies that interface because it already has those methods.
+So flow becomes:
+handler -> service -> interface -> postgres repo
+Why use interface?
+1. Easier to change database
+Later you can replace Postgres with MySQL without changing service code.
+2. Easier testing
+You can create a fake repository for testing instead of using a real database.
+3. Loose coupling
+Service depends on methods, not on a specific database implementation.
+Can you remove the interface and directly use *employeeRepository?
+Yes.
+For small projects, that is completely fine.
+But in bigger projects, interfaces make the code cleaner, flexible, and easier to test.
